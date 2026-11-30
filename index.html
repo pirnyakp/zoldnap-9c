@@ -146,7 +146,6 @@
     .bg-fx { position:fixed; inset:0; z-index:-1; pointer-events:none;
       background:
         radial-gradient(circle 420px at var(--mx,70%) var(--my,25%), rgba(23,107,69,.20), transparent 70%),
-        radial-gradient(circle 460px at calc(100% - var(--mx,70%)) calc(100% - var(--my,25%)), rgba(139,94,60,.20), transparent 70%),
         linear-gradient(160deg, var(--c1,#e3f4e6), var(--c2,#d6ecd9)); }
 
     .theme-btn { border:1.5px solid var(--green); background:transparent; color:var(--green-dark); border-radius:999px; padding:7px 13px; font-weight:800; font-size:.85rem; cursor:pointer; white-space:nowrap; }
@@ -206,6 +205,14 @@
     .hud span b { color:var(--green); }
     #gc { width:100%; height:auto; display:block; border-radius:16px; background:#cfeed3; outline:none; }
     #gc.playing { touch-action:none; cursor:none; }
+    .game-stage { position:relative; width:100%; }
+    .game-start-overlay {
+      position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+      z-index:2; margin:0; padding:15px 34px; font-size:1.15rem;
+      box-shadow:0 8px 26px rgba(10,50,35,.25);
+    }
+    .game-start-overlay:hover { transform:translate(-50%,-52%); }
+    .game-stage:has(#gc.playing) .game-start-overlay { display:none; }
     .game-note { color:var(--muted); font-size:.9rem; margin:10px 0 0; }
     .game .quiz-next { margin-top:0; }
     [data-theme="dark"] .game { background:#1b2c24; border-color:#2c4a3b; }
@@ -342,12 +349,30 @@
     /* ---- játék nagyítása ---- */
     .quiz-next.alt { background:transparent; color:var(--green-dark); border:1.5px solid var(--green); }
     body.noscroll { overflow:hidden; }
+    .game.big:has(#gc.playing) { cursor:none; }
     .game.big { position:fixed; inset:0; z-index:90; margin:0; border-radius:0; border:0; overflow:auto; display:flex; flex-direction:column; justify-content:center; padding:calc(12px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left)); background:var(--bg-big,#f4faf5); animation:none; }
     [data-theme="dark"] .game.big { --bg-big:#10201a; }
     .game.big #gc { width:min(100%, calc((100vh - 150px) * 1.6)); width:min(100%, calc((100dvh - 150px) * 1.6)); margin:0 auto; }
     .game.big .hud { max-width:960px; width:100%; margin:0 auto 10px; }
     .game.big .game-note { text-align:center; }
     @media (max-width:560px) { .game.big .hud .quiz-next { width:auto; flex:1; } }
+
+    /* ---- ranglista ---- */
+    .rk { margin-top:18px; border-top:1px solid #cfe3d4; padding-top:14px; }
+    .rk h3 { margin:0 0 10px; } .rk h3 small { font-weight:600; color:var(--muted); font-size:.8rem; }
+    .rk-list { list-style:none; margin:0 0 10px; padding:0; display:grid; gap:6px; }
+    .rk-list li { display:grid; grid-template-columns:38px 1fr auto; align-items:center; gap:8px; padding:9px 12px; background:var(--mint); border-radius:12px; }
+    .rk-list li.top { font-weight:800; }
+    .rk-list li.me { outline:2px solid var(--green); }
+    .rk-list .pt { font-weight:800; color:var(--green); }
+    .rk-list .dt { color:var(--muted); font-size:.78rem; font-weight:600; margin-left:6px; }
+    .rk-empty { color:var(--muted); padding:6px 2px; }
+    .rk-form { background:var(--mint); border-radius:14px; padding:12px 14px; margin-bottom:14px; }
+    .rk-form label { display:block; font-weight:700; margin-bottom:8px; }
+    .rk-row { display:flex; gap:8px; }
+    .rk-row input { flex:1; min-width:0; padding:10px 13px; border:1.5px solid #cfe3d4; border-radius:999px; font:inherit; font-size:16px; background:transparent; color:var(--ink); }
+    .rk-row .quiz-next { margin:0; }
+    [data-theme="dark"] .rk { border-top-color:#2c4a3b; } [data-theme="dark"] .rk-row input { border-color:#2c4a3b; }
   </style>
 </head>
 <body>
@@ -519,9 +544,21 @@
         <p class="lead">Mozgasd a kukát egérrel, ujjal vagy a nyilakkal, és kapd el a lehulló szemetet. A virágokra és a madarakra vigyázz, azokat nem szabad elkapni!</p>
       </div>
       <div class="game">
-        <div class="hud"><span>⏱️ Idő: <b id="g-time">40</b> mp</span><span>🗑️ Pont: <b id="g-score">0</b></span><span>🏆 Rekord: <b id="g-best">0</b></span><button class="quiz-next" id="g-start" type="button">▶ Start</button><button class="quiz-next alt" id="g-big" type="button" aria-pressed="false">⛶ Nagyítás</button></div>
-        <canvas id="gc" width="640" height="400" tabindex="0" aria-label="Szemétszedős minijáték"></canvas>
+        <div class="hud"><span>⏱️ Idő: <b id="g-time">40</b> mp</span><span>🗑️ Pont: <b id="g-score">0</b></span><span>🏆 Rekord: <b id="g-best">0</b></span><button class="quiz-next alt" id="g-big" type="button" aria-pressed="false">⛶ Nagyítás</button></div>
+        <div class="game-stage">
+          <canvas id="gc" width="640" height="400" tabindex="0" aria-label="Szemétszedős minijáték"></canvas>
+          <button class="quiz-next game-start-overlay" id="g-start" type="button">▶ Start</button>
+        </div>
         <p class="game-note">Szemét: +1 pont · virág, madár, fa: −2 pont</p>
+        <div class="rk">
+          <form class="rk-form" id="rk-form" hidden autocomplete="off">
+            <label for="rk-name">🎉 Bekerültél a ranglistára! Pontszámod: <b id="rk-sc"></b>. Írd be a neved:</label>
+            <div class="rk-row"><input id="rk-name" type="text" maxlength="16" placeholder="Neved…"><button class="quiz-next" type="submit">Mentés</button></div>
+          </form>
+          <h3>🏆 Ranglista <small>(ezen az eszközön)</small></h3>
+          <ol class="rk-list" id="rk-list"></ol>
+          <button class="quiz-next alt" id="rk-clear" type="button">Ranglista törlése</button>
+        </div>
       </div>
     </section>
 
@@ -734,10 +771,12 @@
         draw();ctx.fillStyle='rgba(16,62,46,.82)';ctx.fillRect(0,H/2-70,W,140);ctx.fillStyle='#fff';ctx.textAlign='center';
         ctx.font='800 30px sans-serif';ctx.fillText('Vége! Pontszámod: '+st.score,W/2,H/2-18);
         ctx.font='600 17px sans-serif';ctx.fillText(st.score>=25?'Szuper, igazi környezetvédő vagy! 🌍':'Próbáld újra, menni fog! ♻️',W/2,H/2+24);
-        btn.textContent='↻ Újra';}
+        btn.textContent='↻ Újra';dispatchEvent(new CustomEvent('gameover',{detail:st.score}));}
       function start(){reset();run=true;last=performance.now();cv.classList.add('playing');btn.textContent='↻ Újraindítás';cv.focus({preventScroll:true});requestAnimationFrame(loop);}
       btn.addEventListener('click',start);
-      cv.addEventListener('pointermove',e=>{if(!st||!run)return;const r=cv.getBoundingClientRect();st.x=Math.max(35,Math.min(W-35,(e.clientX-r.left)*W/r.width));});
+      const track=e=>{if(!st||!run)return;const r=cv.getBoundingClientRect();st.x=Math.max(35,Math.min(W-35,(e.clientX-r.left)*W/r.width));};
+      cv.addEventListener('pointermove',track);
+      document.addEventListener('pointermove',e=>{if(document.querySelector('.game.big'))track(e);});
       cv.addEventListener('pointerdown',e=>{if(st&&run){const r=cv.getBoundingClientRect();st.x=Math.max(35,Math.min(W-35,(e.clientX-r.left)*W/r.width));}});
       addEventListener('keydown',e=>{if(run&&['ArrowLeft','ArrowRight'].includes(e.key)){keys[e.key]=true;e.preventDefault();}});
       addEventListener('keyup',e=>{keys[e.key]=false;});
@@ -867,6 +906,44 @@
       bb.addEventListener('click',()=>setBig(!g.classList.contains('big')));
       document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&g.classList.contains('big'))setBig(false);});
       addEventListener('keydown',e=>{if(e.key==='Escape'&&g.classList.contains('big')&&!document.fullscreenElement)setBig(false);});
+    })();
+  </script>
+
+  <script>
+    (function(){
+      const $=id=>document.getElementById(id),KEY='rk',list=$('rk-list'),form=$('rk-form'),inp=$('rk-name');
+      let data=[];try{data=JSON.parse(localStorage.getItem(KEY))||[];}catch(e){}
+      const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}};
+      let pending=0;
+      function render(hl){
+        list.innerHTML='';
+        if(!data.length){const p=document.createElement('li');p.className='rk-empty';p.style.display='block';p.style.background='none';p.textContent='Még nincs eredmény. Játssz egyet, és told be magad az élre!';list.append(p);return;}
+        data.forEach((e,i)=>{
+          const li=document.createElement('li');if(i<3)li.className='top';if(e.d===hl)li.classList.add('me');
+          const a=document.createElement('span');a.textContent=['🥇','🥈','🥉'][i]||(i+1)+'.';
+          const n=document.createElement('span');n.textContent=e.n;
+          const p=document.createElement('span');p.className='pt';p.textContent=e.s+' pont';
+          const d=document.createElement('span');d.className='dt';d.textContent=new Date(e.d).toLocaleDateString('hu-HU',{month:'2-digit',day:'2-digit'});p.append(d);
+          li.append(a,n,p);list.append(li);});
+      }
+      addEventListener('gameover',ev=>{
+        const sc=ev.detail|0;if(sc<=0)return;
+        if(data.length<10||sc>data[data.length-1].s){
+          pending=sc;$('rk-sc').textContent=sc;form.hidden=false;
+          try{inp.value=localStorage.getItem('rkname')||'';}catch(e){}
+          inp.focus({preventScroll:true});
+        }
+      });
+      form.addEventListener('submit',e=>{
+        e.preventDefault();if(!pending)return;
+        const n=(inp.value.trim()||'Névtelen').slice(0,16),d=Date.now();
+        try{localStorage.setItem('rkname',n);}catch(x){}
+        data.push({n,s:pending,d});data.sort((a,b)=>b.s-a.s||a.d-b.d);data=data.slice(0,10);
+        save();pending=0;form.hidden=true;render(d);
+      });
+      $('g-start').addEventListener('click',()=>{pending=0;form.hidden=true;});
+      $('rk-clear').addEventListener('click',()=>{if(data.length&&confirm('Biztosan törlöd a ranglistát?')){data=[];save();render();}});
+      render();
     })();
   </script>
 </body>
