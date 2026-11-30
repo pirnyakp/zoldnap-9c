@@ -230,7 +230,12 @@
     .msg.bot { align-self:flex-start; background:var(--mint); color:var(--ink); border-bottom-left-radius:4px; }
     .msg.me { align-self:flex-end; background:var(--green); color:white; border-bottom-right-radius:4px; }
     .msg a.jump { display:inline-block; margin-top:8px; font-weight:800; color:var(--green-dark); }
-    .chips { display:flex; flex-wrap:wrap; gap:7px; padding:0 14px 10px; }
+    .chips-wrap { padding:0 14px 10px; }
+    .chips-bar { display:flex; justify-content:flex-end; margin-bottom:6px; }
+    .chips-toggle { border:0; background:transparent; color:var(--muted); font:inherit; font-size:.78rem; font-weight:700; cursor:pointer; padding:2px 6px; border-radius:8px; }
+    .chips-toggle:hover { color:var(--green-dark); background:var(--mint); }
+    .chips { display:flex; flex-wrap:wrap; gap:7px; }
+    .chips[hidden] { display:none; }
     .chip { border:1.5px solid var(--green); background:transparent; color:var(--green-dark); border-radius:999px; padding:5px 11px; font:inherit; font-size:.82rem; font-weight:700; cursor:pointer; }
     .chip:hover { background:var(--mint); }
     .chat-form { display:flex; gap:8px; padding:12px; border-top:1px solid #e2ece4; }
@@ -373,6 +378,55 @@
     .rk-row input { flex:1; min-width:0; padding:10px 13px; border:1.5px solid #cfe3d4; border-radius:999px; font:inherit; font-size:16px; background:transparent; color:var(--ink); }
     .rk-row .quiz-next { margin:0; }
     [data-theme="dark"] .rk { border-top-color:#2c4a3b; } [data-theme="dark"] .rk-row input { border-color:#2c4a3b; }
+
+    /* ---- digitális lábnyom kiemelés ---- */
+    .it-note { margin-top:22px; background:var(--mint); border:1px solid #cfe3d4; border-radius:20px; padding:22px 24px; }
+    .it-note h3 { margin:0 0 10px; font-size:1.08rem; }
+    .it-note ul { margin:0; padding-left:20px; color:var(--muted); display:grid; gap:6px; }
+    .it-note strong { color:var(--ink); }
+    [data-theme="dark"] .it-note { border-color:#2c4a3b; }
+
+    /* ---- lebomlási idők + szelektív színkódok ---- */
+    .decomp { margin-top:24px; background:white; border:1px solid #e6eee8; border-radius:22px; padding:24px; box-shadow:var(--shadow); }
+    .decomp h3 { margin:0 0 6px; }
+    .decomp-sub { margin:0 0 16px; color:var(--muted); font-size:.93rem; }
+    .decomp-list { display:grid; gap:12px; }
+    .decomp-item { display:grid; gap:5px; }
+    .decomp-top { display:flex; justify-content:space-between; gap:10px; font-weight:700; font-size:.94rem; }
+    .decomp-bar { height:10px; border-radius:999px; background:var(--mint); overflow:hidden; }
+    .decomp-bar span { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,var(--green),#2e9a5f); }
+    .decomp-item.warn .decomp-bar span { background:linear-gradient(90deg,#c0583f,#e07a5f); }
+    .bins { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; padding-top:14px; border-top:1px solid #e5eee7; }
+    .bin { display:inline-flex; align-items:center; gap:7px; padding:6px 12px; border-radius:999px; background:var(--mint); font-size:.86rem; font-weight:700; }
+    .dot { width:11px; height:11px; border-radius:50%; flex:0 0 11px; }
+    [data-theme="dark"] .decomp { background:#1b2c24; border-color:#2c4a3b; }
+    [data-theme="dark"] .bins { border-top-color:#2c4a3b; }
+
+    /* ---- számítás extra: REpont kapcsoló & öko mutatók ---- */
+    .calc-check { display:flex !important; align-items:center; gap:9px; margin:12px 0 6px !important; cursor:pointer; font-weight:700; font-size:.9rem; }
+    .calc-check input { width:18px; height:18px; accent-color:var(--green); flex:0 0 18px; }
+    .eco-outs { margin-top:10px; padding-top:10px; border-top:1px solid #e2ece4; display:grid; gap:4px; }
+    .eco-outs p { margin:2px 0; }
+    [data-theme="dark"] .eco-outs { border-top-color:#2c4a3b; }
+
+    /* ---- 9.C Zöld Kihívás ---- */
+    .pledge { margin-top:26px; background:white; border:1px solid #cfe3d4; border-radius:22px; padding:26px; box-shadow:var(--shadow); }
+    .pledge-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; }
+    .pledge-head h3 { margin:0; }
+    .pledge-badge { background:var(--mint); color:var(--green-dark); padding:6px 14px; border-radius:999px; font-weight:800; font-size:.88rem; }
+    .pledge-bar { height:12px; border-radius:999px; background:var(--mint); overflow:hidden; margin-bottom:16px; }
+    .pledge-bar span { display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,var(--green),#b9e4a5); transition:width .3s ease; }
+    .pledge-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    .pledge-item { display:flex; align-items:flex-start; gap:10px; padding:12px 14px; border:1.5px solid #e2ece4; border-radius:14px; cursor:pointer; transition:border-color .2s, background .2s; }
+    .pledge-item:hover { border-color:var(--green); background:var(--mint); }
+    .pledge-item input { margin-top:3px; width:18px; height:18px; accent-color:var(--green); flex:0 0 18px; }
+    .pledge-item:has(input:checked) { border-color:var(--green); background:var(--mint); }
+    .pledge-item span strong { display:block; font-size:.95rem; }
+    .pledge-item span small { color:var(--muted); font-size:.84rem; }
+    .pledge-foot { margin-top:14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; font-weight:700; }
+    [data-theme="dark"] .pledge { background:#1b2c24; border-color:#2c4a3b; }
+    [data-theme="dark"] .pledge-item { border-color:#2c4a3b; }
+    @media (max-width:760px) { .pledge-grid { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -389,7 +443,7 @@
         <a href="#bevezeto">Szemét a világon</a>
         <a href="#szamitas">Költségszámítás</a>
         <a href="#jatek">Játék</a>
-        <a href="#tippek">Tippek</a>
+        <a href="#tippek">Tippek &amp; Kihívás</a>
       </nav>
       <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">🌙 Sötét mód</button>
       <button class="burger" id="burger" type="button" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
@@ -461,6 +515,14 @@
         <article class="card"><div class="icon">🛠️</div><h3>Hosszabb élettartam</h3><p>Vigyázzunk eszközeinkre, javítsuk meg őket, és ne cseréljük le idő előtt a még működő készülékeket.</p></article>
         <article class="card"><div class="icon">📦</div><h3>Elektronikai hulladék</h3><p>A régi telefonokat, akkumulátorokat és számítógépeket megfelelő gyűjtőhelyen adjuk le.</p></article>
       </div>
+      <div class="it-note">
+        <h3>💡 Mennyit számít a digitális lábnyomunk?</h3>
+        <ul>
+          <li><strong>A gyártás terhel a legtöbbet:</strong> egy okostelefon vagy laptop ökológiai lábnyomának nagy része már az elkészítésekor keletkezik, ezért +1–2 év extra használat rengeteget számít.</li>
+          <li><strong>Adatközpontok és felhő:</strong> a felesleges e-mailek, duplikált fotók és túl nagy felbontású videók tárolása és továbbítása is áramot és hűtővizet igényel.</li>
+          <li><strong>Sötét mód (OLED):</strong> OLED/AMOLED kijelzőkön a sötét felület kevesebb energiát fogyaszt – ezt ezen az oldalon is kipróbálhatod a jobb felső gombbal!</li>
+        </ul>
+      </div>
     </section>
 
     <section id="kerdesek">
@@ -497,6 +559,23 @@
         <figure><img src="petpalack.jpg" width="640" height="640" loading="lazy" alt="Műanyag PET palackok a füvön, visszaváltási díj jelzéssel"><figcaption>PET palack</figcaption></figure>
         <figure><img src="kulacsescsapviz.jpg" width="1000" height="1000" loading="lazy" alt="Újratölthető kulacs egy kézben a zöldben"><figcaption>Kulacs és csapvíz</figcaption></figure>
       </div>
+      <div class="decomp">
+        <h3>⏳ Mennyi idő alatt bomlik le a természetben?</h3>
+        <p class="decomp-sub">Becsült lebomlási idők szabadban – ezért fontos, hogy a hulladék ne a természetbe, hanem a megfelelő szelektív gyűjtőbe kerüljön.</p>
+        <div class="decomp-list">
+          <div class="decomp-item"><div class="decomp-top"><span>📄 Papír / karton</span><span>kb. 2–5 hónap</span></div><div class="decomp-bar"><span style="width:4%"></span></div></div>
+          <div class="decomp-item"><div class="decomp-top"><span>🥫 Alumínium italosdoboz</span><span>kb. 200 év</span></div><div class="decomp-bar"><span style="width:45%"></span></div></div>
+          <div class="decomp-item"><div class="decomp-top"><span>🥤 Műanyag PET palack</span><span>kb. 450 év</span></div><div class="decomp-bar"><span style="width:88%"></span></div></div>
+          <div class="decomp-item warn"><div class="decomp-top"><span>🔋 Elem és e-hulladék</span><span>nem bomlik le (mérgező!)</span></div><div class="decomp-bar"><span style="width:100%"></span></div></div>
+        </div>
+        <div class="bins" aria-label="Szelektív hulladékgyűjtő színkódok">
+          <span class="bin"><span class="dot" style="background:#2563eb"></span>Kék: papír</span>
+          <span class="bin"><span class="dot" style="background:#eab308"></span>Sárga: műanyag &amp; fém</span>
+          <span class="bin"><span class="dot" style="background:#16a34a"></span>Zöld / fehér: üveg</span>
+          <span class="bin"><span class="dot" style="background:#92400e"></span>Barna: bio / komposzt</span>
+          <span class="bin"><span class="dot" style="background:#dc2626"></span>Gyűjtőpont / REpont: elem, e-hulladék, visszaváltás</span>
+        </div>
+      </div>
     </section>
 
     <section id="szamitas">
@@ -530,9 +609,14 @@
           <input id="c-n" type="range" min="10" max="300" step="5" value="150">
           <label for="c-k">Kulacs ára (egyszeri): <b id="c-kv">0</b> Ft</label>
           <input id="c-k" type="range" min="0" max="6000" step="100" value="0">
+          <label class="calc-check"><input id="c-rep" type="checkbox"><span>+50 Ft REpont betétdíj, ha nem váltjuk vissza</span></label>
           <p style="margin:14px 0 2px">Egy diák éves kiadása: <span class="out" id="c-o1"></span></p>
           <p style="margin:2px 0">Családok megtakarítása összesen: <span class="out" id="c-o2"></span></p>
-          <p style="margin:2px 0">Megspórolt műanyag palack: <span class="out" id="c-o3"></span></p>
+          <div class="eco-outs">
+            <p>Megspórolt műanyag palack: <span class="out" id="c-o3"></span></p>
+            <p>Megspórolt műanyag súlya (≈ 18 g/db): <span class="out" id="c-o4"></span></p>
+            <p>Becsült CO₂-megtakarítás (≈ 80 g/db): <span class="out" id="c-o5"></span></p>
+          </div>
         </div>
       </div>
     </section>
@@ -544,12 +628,12 @@
         <p class="lead">Mozgasd a kukát egérrel, ujjal vagy a nyilakkal, és kapd el a lehulló szemetet. A virágokra és a madarakra vigyázz, azokat nem szabad elkapni!</p>
       </div>
       <div class="game">
-        <div class="hud"><span>⏱️ Idő: <b id="g-time">40</b> mp</span><span>🗑️ Pont: <b id="g-score">0</b></span><span>🏆 Rekord: <b id="g-best">0</b></span><button class="quiz-next alt" id="g-big" type="button" aria-pressed="false">⛶ Nagyítás</button></div>
+        <div class="hud"><span>⏱️ Idő: <b id="g-time">30</b> mp</span><span>🗑️ Pont: <b id="g-score">0</b></span><span>🏆 Rekord: <b id="g-best">0</b></span><button class="quiz-next alt" id="g-big" type="button" aria-pressed="false">⛶ Nagyítás</button></div>
         <div class="game-stage">
           <canvas id="gc" width="640" height="400" tabindex="0" aria-label="Szemétszedős minijáték"></canvas>
           <button class="quiz-next game-start-overlay" id="g-start" type="button">▶ Start</button>
         </div>
-        <p class="game-note">Szemét: +1 pont · virág, madár, fa: −2 pont</p>
+        <p class="game-note">Szemét: +1 pont · virág, madár, fa: −2 pont · Nyilak / A, D / egér · P: szünet · R: újraindítás</p>
         <div class="rk">
           <form class="rk-form" id="rk-form" hidden autocomplete="off">
             <label for="rk-name">🎉 Bekerültél a ranglistára! Pontszámod: <b id="rk-sc"></b>. Írd be a neved:</label>
@@ -579,6 +663,25 @@
           </ul>
         </div>
       </div>
+      <div class="pledge" id="kihivas">
+        <div class="pledge-head">
+          <h3>✅ 9.C Zöld Kihívás – Mit vállalsz be?</h3>
+          <span class="pledge-badge" id="p-badge">🌱 Kezdő zöldítő</span>
+        </div>
+        <div class="pledge-bar" aria-hidden="true"><span id="p-bar"></span></div>
+        <div class="pledge-grid" id="p-list">
+          <label class="pledge-item"><input type="checkbox" data-pts="20" value="kulacs"><span><strong>Saját kulacsot használok</strong><small>Kevesebb eldobható PET palack és kiadás</small></span></label>
+          <label class="pledge-item"><input type="checkbox" data-pts="15" value="papir"><span><strong>Csak indokolt esetben nyomtatok</strong><small>Digitális jegyzet és online beadandó</small></span></label>
+          <label class="pledge-item"><input type="checkbox" data-pts="15" value="tolto"><span><strong>Kihúzom a töltőt, kikapcsolom a gépet</strong><small>Nincs felesleges készenléti fogyasztás</small></span></label>
+          <label class="pledge-item"><input type="checkbox" data-pts="20" value="ut"><span><strong>Gyalog, biciklivel vagy busszal járok</strong><small>Kíméletesebb közlekedés a mindennapokban</small></span></label>
+          <label class="pledge-item"><input type="checkbox" data-pts="15" value="szelektiv"><span><strong>Szelektíven gyűjtöm a szemetet</strong><small>Papír, műanyag, fém és elem külön helyre</small></span></label>
+          <label class="pledge-item"><input type="checkbox" data-pts="15" value="felho"><span><strong>Karbantartom a digitális tárhelyemet</strong><small>Felesleges fájlok törlése, hosszabb eszközélet</small></span></label>
+        </div>
+        <div class="pledge-foot">
+          <span id="p-stat">0 / 6 vállalás bepipálva (0%)</span>
+          <button class="quiz-next alt" id="p-reset" type="button">Alaphelyzet</button>
+        </div>
+      </div>
     </section>
 
     <div class="cta">
@@ -595,7 +698,10 @@
   <div class="chat" id="chat" role="dialog" aria-label="Zöld Segítő chat" hidden>
     <div class="chat-head"><div>🌱 Zöld Segítő<small>Kérdezz a környezetvédelemről!</small></div><button type="button" id="chat-close" aria-label="Chat bezárása">✕</button></div>
     <div class="chat-log" id="chat-log" aria-live="polite"></div>
-    <div class="chips" id="chat-chips"></div>
+    <div class="chips-wrap">
+      <div class="chips-bar"><button type="button" class="chips-toggle" id="chips-toggle" aria-expanded="true" aria-controls="chat-chips">Javaslatok elrejtése ▾</button></div>
+      <div class="chips" id="chat-chips"></div>
+    </div>
     <form class="chat-form" id="chat-form" autocomplete="off"><input id="chat-in" type="text" maxlength="200" placeholder="Írd be a kérdésed…" aria-label="Kérdésed"><button type="submit">Küld</button></form>
   </div>
   <a class="top" href="#kezdo" aria-label="Vissza az oldal tetejére">↑</a>
@@ -685,12 +791,16 @@
         {q:'Mivel csökkenthető leginkább a papírfelhasználás egy irodában?',o:['Mindent kinyomtatunk, ami fontos','Online dokumentumokat osztunk meg és szerkesztünk közösen','Minden anyagból két példányt készítünk'],c:1,e:'Az online megosztás és közös szerkesztés szükségtelenné teszi a nyomtatást.'},
         {q:'Hová vigyük a már használhatatlan régi telefont?',o:['A kommunális szemétbe','A papírgyűjtőbe','Elektronikai hulladékgyűjtő helyre'],c:2,e:'Az akkumulátor és az értékes alkatrészek miatt külön gyűjtőhelyen adjuk le.'},
         {q:'Melyik alkalmazás segít a közlekedés megtervezésében?',o:['BKK Futár','OLIO','Too Good To Go'],c:0,e:'A BKK Futár valós idejű menetrenddel és útvonaltervezéssel segít Budapesten.'},
-        {q:'Melyik szokás növeli egy digitális eszköz élettartamát?',o:['Azonnal lecseréljük az újabbra','Megjavíttatjuk és óvjuk','Mindig teljesen lemerítjük'],c:1,e:'A javítás és a gondos használat csökkenti az új eszközök gyártásával járó terhelést.'}
+        {q:'Melyik szokás növeli egy digitális eszköz élettartamát?',o:['Azonnal lecseréljük az újabbra','Megjavíttatjuk és óvjuk','Mindig teljesen lemerítjük'],c:1,e:'A javítás és a gondos használat csökkenti az új eszközök gyártásával járó terhelést.'},
+        {q:'Mennyit spórol egy diák 180 tanítási nap alatt, ha 250 Ft-os palackos víz helyett saját kulacsot használ?',o:['4 500 Ft-ot','45 000 Ft-ot','90 000 Ft-ot'],c:1,e:'180 × 250 Ft = 45 000 Ft, ráadásul 180 műanyag palackkal kevesebb keletkezik.'},
+        {q:'Magyarországon jellemzően melyik szelektív kukába dobjuk a műanyagot és a fémdobozt?',o:['A kékbe','A zöldbe','A sárgába'],c:2,e:'A kék a papíré, a zöld/fehér az üvegé, a sárga pedig a műanyag és a fém gyűjtője.'},
+        {q:'Körülbelül mennyi idő alatt bomlik le egy műanyag PET palack a természetben?',o:['Kb. 2–5 hónap alatt','Kb. 10 év alatt','Kb. 450 év alatt'],c:2,e:'A PET palack évszázadokig megmarad a környezetben, és közben mikroműanyaggá aprózódik.'},
+        {q:'Hogyan csökkentheted a digitális ökológiai lábnyomodat?',o:['Minden fájlt háromszor töltesz fel a felhőbe','Törlöd a felesleges e-maileket/fájlokat, és sötét módot használsz','Mindig 4K-ban játszod le a zenét is'],c:1,e:'A kevesebb tárolt adat kevesebb szerverkapacitást igényel, OLED képernyőn pedig a sötét mód is spórol.'}
       ];
       const box=document.getElementById('quiz');let idx=0,score=0;
       function show(){
         if(idx>=QZ.length){
-          const msg=score===QZ.length?'Tökéletes, igazi zöld szakértő vagy! 🌟':score>=2?'Ügyes vagy, már csak egy kicsit kell csiszolni! 🌱':'Próbáld újra, nézd át az oldalt! 📚';
+          const msg=score===QZ.length?'Tökéletes, igazi zöld szakértő vagy! 🌟':score>=5?'Ügyes vagy, már csak egy kicsit kell csiszolni! 🌱':'Próbáld újra, nézd át az oldalt! 📚';
           box.innerHTML='<h3>🌿 Eredményed</h3><p class="quiz-q">'+score+' / '+QZ.length+' helyes válasz</p><p>'+msg+'</p><button class="quiz-next" id="qr">Újrakezdés</button>';
           document.getElementById('qr').onclick=()=>{idx=0;score=0;show();};return;}
         const d=QZ[idx];
@@ -728,7 +838,7 @@
       addEventListener('resize',frame);frame();
       if(!reduced&&'IntersectionObserver' in window){
         const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
-        document.querySelectorAll('.section-head,.card,.stat,.panel,.tips,.question,.quiz,.game,.cta,.split>div:first-child').forEach(el=>{
+        document.querySelectorAll('.section-head,.card,.stat,.panel,.tips,.question,.quiz,.game,.cta,.it-note,.decomp,.pledge,.split>div:first-child').forEach(el=>{
           const i=[...el.parentElement.children].indexOf(el);
           el.style.setProperty('--d',(Math.min(i,5)*.09)+'s');el.classList.add('reveal');io.observe(el);});
       }
@@ -740,8 +850,8 @@
       const TR=['🥤','📰','🍾','🔋','📱','🛍️','🥫','🧃'],GOOD=['🌸','🐦','🌳','🦋'];
       const elT=document.getElementById('g-time'),elS=document.getElementById('g-score'),elB=document.getElementById('g-best'),btn=document.getElementById('g-start');
       let best=0;try{best=+localStorage.getItem('best')||0;}catch(e){}elB.textContent=best;
-      let st,run=false,last=0,keys={};
-      function reset(){st={x:W/2,items:[],score:0,t:40,sp:0,msg:'',mt:0,shake:0};}
+      let st,run=false,paused=false,last=0,keys={};
+      function reset(){paused=false;st={x:W/2,items:[],score:0,t:30,sp:0,msg:'',mt:0,shake:0};elT.textContent='30';elS.textContent='0';}
       function drawEm(e,x,y,sz){ctx.font=sz+'px '+EMF;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(e,x,y);}
       function draw(){
         const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#bfe8f2');g.addColorStop(.7,'#d9f3d2');g.addColorStop(1,'#8cc98f');
@@ -753,6 +863,7 @@
         const sh=st.shake>0?(Math.random()-.5)*8:0;
         drawEm('🗑️',st.x+sh,H-62,78);
         if(st.mt>0){ctx.fillStyle=st.msg[0]==='+'?'#1c7a45':'#b3402c';ctx.font='800 26px sans-serif';ctx.fillText(st.msg,st.x,H-120);}
+        if(paused){ctx.fillStyle='rgba(16,62,46,.78)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='800 38px sans-serif';ctx.fillText('SZÜNET',W/2,H/2-8);ctx.font='600 18px sans-serif';ctx.fillText('P – folytatás  |  R – újraindítás',W/2,H/2+30);}
       }
       function update(dt){
         const sp=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0);st.x=Math.max(35,Math.min(W-35,st.x+sp*460*dt));
@@ -765,21 +876,34 @@
         elT.textContent=Math.max(0,Math.ceil(st.t));elS.textContent=st.score;
         if(st.t<=0)end();
       }
-      function loop(ts){if(!run)return;const dt=Math.min(.05,(ts-last)/1000);last=ts;update(dt);draw();if(run)requestAnimationFrame(loop);}
-      function end(){run=false;cv.classList.remove('playing');
+      function loop(ts){if(!run||paused)return;const dt=Math.min(.05,(ts-last)/1000);last=ts;update(dt);draw();if(run&&!paused)requestAnimationFrame(loop);}
+      function end(){run=false;paused=false;cv.classList.remove('playing');
         if(st.score>best){best=st.score;elB.textContent=best;try{localStorage.setItem('best',best);}catch(e){}}
         draw();ctx.fillStyle='rgba(16,62,46,.82)';ctx.fillRect(0,H/2-70,W,140);ctx.fillStyle='#fff';ctx.textAlign='center';
         ctx.font='800 30px sans-serif';ctx.fillText('Vége! Pontszámod: '+st.score,W/2,H/2-18);
         ctx.font='600 17px sans-serif';ctx.fillText(st.score>=25?'Szuper, igazi környezetvédő vagy! 🌍':'Próbáld újra, menni fog! ♻️',W/2,H/2+24);
         btn.textContent='↻ Újra';dispatchEvent(new CustomEvent('gameover',{detail:st.score}));}
       function start(){reset();run=true;last=performance.now();cv.classList.add('playing');btn.textContent='↻ Újraindítás';cv.focus({preventScroll:true});requestAnimationFrame(loop);}
+      function togglePause(){if(!run)return;paused=!paused;if(!paused){last=performance.now();requestAnimationFrame(loop);}draw();}
       btn.addEventListener('click',start);
       const track=e=>{if(!st||!run)return;const r=cv.getBoundingClientRect();st.x=Math.max(35,Math.min(W-35,(e.clientX-r.left)*W/r.width));};
       cv.addEventListener('pointermove',track);
       document.addEventListener('pointermove',e=>{if(document.querySelector('.game.big'))track(e);});
       cv.addEventListener('pointerdown',e=>{if(st&&run){const r=cv.getBoundingClientRect();st.x=Math.max(35,Math.min(W-35,(e.clientX-r.left)*W/r.width));}});
-      addEventListener('keydown',e=>{if(run&&['ArrowLeft','ArrowRight'].includes(e.key)){keys[e.key]=true;e.preventDefault();}});
-      addEventListener('keyup',e=>{keys[e.key]=false;});
+      addEventListener('keydown',e=>{
+        if(e.ctrlKey||e.metaKey||e.altKey)return;
+        const tag=e.target&&e.target.tagName;
+        if(tag==='INPUT'||tag==='TEXTAREA'||e.target?.isContentEditable)return;
+        const lk=e.key.toLowerCase();
+        if(lk==='r'){
+          const r=cv.getBoundingClientRect();
+          if(st||document.querySelector('.game.big')||document.activeElement===cv||(r.top<innerHeight&&r.bottom>0)){e.preventDefault();start();}
+          return;
+        }
+        if(lk==='p'){if(run){e.preventDefault();togglePause();}return;}
+        if(run&&!paused&&['ArrowLeft','ArrowRight','a','d'].includes(lk==='a'||lk==='d'?lk:e.key)){keys[lk==='a'||lk==='d'?lk:e.key]=true;e.preventDefault();}
+      });
+      addEventListener('keyup',e=>{keys[e.key]=false;keys[e.key.toLowerCase()]=false;});
       addEventListener('resize',()=>{fit();if(!run)draw();});
       fit();draw();
     })();
@@ -788,10 +912,25 @@
   <script>
     (function(){
       const fab=document.getElementById('chat-fab'),box=document.getElementById('chat'),log=document.getElementById('chat-log'),
-            form=document.getElementById('chat-form'),inp=document.getElementById('chat-in'),chips=document.getElementById('chat-chips');
+            form=document.getElementById('chat-form'),inp=document.getElementById('chat-in'),chips=document.getElementById('chat-chips'),
+            ctog=document.getElementById('chips-toggle');
+      let chipsHidden=false;try{chipsHidden=localStorage.getItem('chatChipsHidden')==='1';}catch(e){}
+      function syncChips(){
+        chips.hidden=chipsHidden;
+        ctog.setAttribute('aria-expanded',!chipsHidden);
+        ctog.textContent=chipsHidden?'💡 Javaslatok mutatása ▸':'Javaslatok elrejtése ▾';
+      }
+      ctog.addEventListener('click',()=>{
+        chipsHidden=!chipsHidden;
+        try{localStorage.setItem('chatChipsHidden',chipsHidden?'1':'0');}catch(e){}
+        syncChips();
+      });
+      syncChips();
       const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
       const KB=[
-        {k:['palack','pet ','kulacs','koltseg','megtakarit','forint'],a:'Egy diák, aki naponta egy 250 Ft-os palackos vizet vesz, 180 tanítási nap alatt 45 000 Ft-ot költ. Ha 150 diák kulacsra váltana, 6 750 000 Ft maradna a családoknál évente, és 27 000 palack sem kerülne a szemétbe. A számolót a Költségszámítás résznél találod.',go:['#szamitas','Költségszámítás']},
+        {k:['palack','pet','kulacs','koltseg','megtakarit','forint','repont','visszavalt'],a:'Egy diák, aki naponta egy 250 Ft-os palackos vizet vesz, 180 tanítási nap alatt 45 000 Ft-ot költ (REpont visszaváltás nélkül még többet). Ha 150 diák kulacsra váltana, 6 750 000 Ft és kb. 486 kg műanyag maradna meg évente! A számolót a Költségszámítás résznél találod.',go:['#szamitas','Költségszámítás']},
+        {k:['leboml','hany ev','meddig marad','termeszetben'],a:'A papír néhány hónap alatt lebomlik, egy alumínium doboz kb. 200 évig, egy műanyag PET palack pedig kb. 450 évig marad a természetben. Az elemek és az e-hulladék nem bomlanak le, hanem mérgezik a talajt.',go:['#bevezeto','Szemét a világon']},
+        {k:['kihivas','vallalas','fogadalom'],a:'A Tippek résznél találod a „9.C Zöld Kihívás” listát, ahol bepipálhatod, milyen környezettudatos szokásokat vállalsz be!',go:['#kihivas','9.C Zöld Kihívás']},
         {k:['papirmentes','papir','nyomtat','szkenn','iroda'],a:'Papírmentes irodához: online dokumentumok és űrlapok, felhős tárhely, közös szerkesztés, digitális aláírás. A régi papírokat beszkennelheted, nyomtatni pedig csak akkor érdemes, ha tényleg muszáj – és akkor is kétoldalasan.',go:['#papirmentes','Papírmentes iroda rész']},
         {k:['energia','aram','standby','kikapcs','fogyaszt','takarek'],a:'Energiát spórolhatsz, ha kikapcsolod a nem használt eszközöket (a készenléti állapot is fogyaszt), energiatakarékos üzemmódot használsz, és az eszközök töltőjét nem hagyod feleslegesen a konnektorban.',go:['#fenntarthato-it','Fenntartható IT rész']},
         {k:['telefon','akkumulator','elem','elektronikai','szamitogep','laptop','regi eszkoz','e-hulladek'],a:'A régi telefont, akkumulátort és számítógépet ne dobd a kukába! Add le elektronikai hulladékgyűjtő helyen (hulladékudvar), vagy vidd vissza a boltba. Az akkumulátor veszélyes anyagokat tartalmaz, ezért külön kell gyűjteni. Előtte töröld róla a személyes adataidat.'},
@@ -821,7 +960,8 @@
         const n=norm(q);
         if(/tipp|javaslat|otlet/.test(n)){return {a:'💡 Tipp: '+TIPS[ti++%TIPS.length]+'\nKérj még egyet, ha szeretnél!'};}
         let best=null,bs=0;
-        KB.forEach(e=>{const sc=e.k.reduce((t,w)=>t+(n.includes(w)?1:0),0);if(sc>bs){bs=sc;best=e;}});
+        const has=w=>w==='pet'?/\bpet\b/.test(n):n.includes(w);
+        KB.forEach(e=>{const sc=e.k.reduce((t,w)=>t+(has(w)?1:0),0);if(sc>bs){bs=sc;best=e;}});
         return best?best:{a:'Erre nem tudok biztos választ adni. 🤔 Próbáld meg másképp megfogalmazni, vagy kérdezz például a papírmentes irodáról, szelektív gyűjtésről, régi eszközökről vagy energiatakarékosságról. Kérhetsz „tippet” is.'};
       }
       function send(q){
@@ -856,13 +996,19 @@
       document.addEventListener('click',e=>{if(!m.hidden&&!m.contains(e.target)&&!b.contains(e.target))toggle(false);});
       /* költségszámoló */
       const fmt=n=>Math.round(n).toLocaleString('hu-HU')+' Ft';
-      const P=$('c-p'),D=$('c-d'),N=$('c-n'),K=$('c-k');
+      const P=$('c-p'),D=$('c-d'),N=$('c-n'),K=$('c-k'),REP=$('c-rep');
       function calc(){
-        const p=+P.value,d=+D.value,n=+N.value,k=+K.value;
-        $('c-pv').textContent=p;$('c-dv').textContent=d;$('c-nv').textContent=n;$('c-kv').textContent=k.toLocaleString('hu-HU');
-        $('c-o1').textContent=fmt(p*d);$('c-o2').textContent=fmt(n*(p*d-k));$('c-o3').textContent=(n*d).toLocaleString('hu-HU')+' db';
+        const p=+P.value+(REP&&REP.checked?50:0),d=+D.value,n=+N.value,k=+K.value,btl=n*d;
+        $('c-pv').textContent=+P.value+(REP&&REP.checked?' (+50)':'');
+        $('c-dv').textContent=d;$('c-nv').textContent=n;$('c-kv').textContent=k.toLocaleString('hu-HU');
+        $('c-o1').textContent=fmt(p*d);$('c-o2').textContent=fmt(n*(p*d-k));
+        $('c-o3').textContent=btl.toLocaleString('hu-HU')+' db';
+        $('c-o4').textContent=Math.round(btl*0.018).toLocaleString('hu-HU')+' kg';
+        $('c-o5').textContent=Math.round(btl*0.08).toLocaleString('hu-HU')+' kg';
       }
-      [P,D,N,K].forEach(x=>x.addEventListener('input',calc));calc();
+      [P,D,N,K].forEach(x=>x.addEventListener('input',calc));
+      if(REP)REP.addEventListener('change',calc);
+      calc();
       const A1=250*180,A2=150*A1,a1=$('c-a1'),a2=$('c-a2'),fb=$('c-fb'),sol=$('c-sol');
       $('c-check').addEventListener('click',()=>{
         if(!a1.value&&!a2.value){fb.className='fb';fb.textContent='Írd be a válaszaidat!';return;}
@@ -874,6 +1020,22 @@
         sol.hidden=!sol.hidden;
         sol.innerHTML='<b>1)</b> 250 Ft × 180 nap = <b>'+fmt(A1)+'</b><br><b>2)</b> 150 fő × '+fmt(A1)+' = <b>'+fmt(A2)+'</b> (a kulacsok vételárát nem számítva)';
       });
+      /* 9.C Zöld Kihívás */
+      const pChecks=[...document.querySelectorAll('#p-list input')];
+      const pBar=$('p-bar'),pStat=$('p-stat'),pBadge=$('p-badge');
+      let savedP=[];try{savedP=JSON.parse(localStorage.getItem('pledges'))||[];}catch(e){}
+      pChecks.forEach(c=>{c.checked=savedP.includes(c.value);});
+      function updatePledge(){
+        const cnt=pChecks.filter(c=>c.checked).length,tot=pChecks.length;
+        const pct=Math.round(cnt/tot*100);
+        pBar.style.width=pct+'%';
+        pStat.textContent=cnt+' / '+tot+' vállalás bepipálva ('+pct+'%)';
+        pBadge.textContent=cnt===tot?'🌟 9.C Öko-Hős':cnt>=4?'🏆 Zöld Bajnok':cnt>=2?'🌿 Tudatos diák':'🌱 Kezdő zöldítő';
+        try{localStorage.setItem('pledges',JSON.stringify(pChecks.filter(c=>c.checked).map(c=>c.value)));}catch(e){}
+      }
+      pChecks.forEach(c=>c.addEventListener('change',updatePledge));
+      $('p-reset').addEventListener('click',()=>{pChecks.forEach(c=>c.checked=false);updatePledge();});
+      updatePledge();
     })();
   </script>
 
